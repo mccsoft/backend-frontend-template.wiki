@@ -27,3 +27,16 @@ You'd need to replace it with the following SQL:
 migrationBuilder.Sql(@"ALTER TABLE ""YOUR_TABLE"" ALTER COLUMN ""YOUR_FIELD"" TYPE ENUM_TYPEusing (enum_range(null::ENUM_TYPE))[""YOUR_FIELD""::int + 1];");
 ```
 Otherwise you will get an exception when running this migration (`cannot cast INT to YOUR_ENUM`).
+
+P.S. If your enum columns have default values in DB before migration, you need to DROP them and recreate. So your overall SQL for migration will be like:
+```csharp
+migrationBuilder.Sql(
+	@"ALTER TABLE ""YOUR_TABLE"" ALTER COLUMN ""YOUR_FIELD"" DROP DEFAULT;"
+);
+migrationBuilder.Sql(
+	@"ALTER TABLE ""YOUR_TABLE"" ALTER COLUMN ""YOUR_FIELD"" TYPE ENUM_TYPEusing (enum_range(null::ENUM_TYPE))[""YOUR_FIELD""::int + 1];"
+);
+migrationBuilder.Sql(
+	@"ALTER TABLE ""YOUR_TABLE"" ALTER COLUMN ""YOUR_FIELD"" SET DEFAULT DEFAULT_ENUM_TYPE;"
+);
+```
