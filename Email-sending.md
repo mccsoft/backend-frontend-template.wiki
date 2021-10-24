@@ -32,10 +32,10 @@ var model = new ExampleEmailModel()
 await mailSender.Send("mcc.template.app@gmail.com" /* address to send email to */, model);
 ```
 
-You could check [VersionController](https://dev.azure.com/mcctomsk/Common/_git/MccTemplateBackendFrontend?path=%2Fwebapi%2Fsrc%2FMccSoft.TemplateApp.App%2FControllers%2FVersionController.cs) for an example of sending an email.
+You could check [TestDataController](https://github.com/mcctomsk/backend-frontend-template/blob/99c5ae8e924d42940b576f7949add4822190e51e/webapi/src/MccSoft.TemplateApp.App/Controllers/TestDataController.cs#L39) for an example of sending an email.
 
 ## Create new templates
-You could notice, that to send an email we just supplied a Model. However, we also need a template to render the model. Templates for `ExampleEmailModel` are in [MccSoft.TemplateApp.App/Views/Emails/Example](https://dev.azure.com/mcctomsk/Common/_git/MccTemplateBackendFrontend?path=%2Fwebapi%2Fsrc%2FMccSoft.TemplateApp.App%2FViews%2FEmails%2FExample)
+You could notice, that to send an email we just supplied a Model. However, we also need a template to render the model. Templates for `ExampleEmailModel` are in [MccSoft.TemplateApp.App/Views/Emails/Example](https://github.com/mcctomsk/backend-frontend-template/tree/master/webapi/src/MccSoft.TemplateApp.App/Views/Emails/Example)
 For every new kind of email you should set up 3 things:
 1. Add a Model class, inherit from `EmailModelBase`. Preferably the class name should end with `EmailModel` (e.g. `UserRegistrationEmailModel`).
 1. Add a folder for email templates. Folder shall be named like your Model (e.g. `Views/Emails/UserRegistration`)
