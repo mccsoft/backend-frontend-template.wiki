@@ -1,11 +1,12 @@
-#How to handle pages with filters and data tables
+# How to handle pages with filters and data tables
+
 Examples: Patient list, Product list, etc.
 
-**Idea**: all filters are stored in URL. URL is the source of truth for us. 
+**Idea**: all filters are stored in URL. URL is the source of truth.
+
 **Why**: That way we will be sure that after F5 the user will see the same results. Also if URL is sent & opened by colleague, he/she will see the same results.
 
-###How to implement it
-TODO: THIS IS NOT VALID ANYMORE AND NEEDS TO BE ADJUSTED
+## How to implement it
 
 You could copy&paste the following example and adjust `FilterProps` and parsing to it:
 When you need to change a search filter just call `updateSearch({ searchString: 'qwe' })` (or any other filter parameter you want to update search for).
