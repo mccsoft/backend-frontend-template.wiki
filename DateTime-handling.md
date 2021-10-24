@@ -1,5 +1,4 @@
 # Overview
-TL/DR:
 1. Backend sends all data in UTC, and accepts data in LOCAL client timezones.
 1. The frontend MUST send dates in local client timezone (i.e. no conversion to UTC should be made on the frontend). Timezone should be specified (e.g. '2021-01-23T17:30:00+07:00' - OK; '2021-01-23T17:30:00' - WRONG). To do that you need to override Date serialization on the client. See details below.
 1. Database - all values are in UTC.
