@@ -1,7 +1,6 @@
 # Intro
 We use Azure Pipelines to do a Continous Integration / Continous Delivery.
-So for exact details you could just take a look at [azure-pipelines.yml](https://dev.azure.com/mcctomsk/Common/_git/MccTemplateBackendFrontend?path=%2Fazure-pipelines.yml) at the root of the repository.
-You could also navigate to [Pipelines](https://dev.azure.com/mcctomsk/Common/_build) within your project to see what's going on.
+So for exact details you could just take a look at [azure-pipelines.yml](https://github.com/mcctomsk/backend-frontend-template/blob/master/azure-pipelines.yml) at the root of the repository.
 
 # Overview
 
