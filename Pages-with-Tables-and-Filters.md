@@ -8,64 +8,21 @@ Examples: Patient list, Product list, etc.
 
 ## How to implement it
 
-You could copy&paste the following example and adjust `FilterProps` and parsing to it:
-When you need to change a search filter just call `updateSearch({ searchString: 'qwe' })` (or any other filter parameter you want to update search for).
-All current filter values (e.g. for passing to react-query) shall be taken from `parsedQueryString` (e.g. `parsedQueryString.isOnlyActive`).
+1. Copy&paste the following example
+1. Adjust the filter definition in `useQueryParams` function (by default there's a single `search` parameter and paging/sorting).
+1. To change filter parameters call `setQueryParams({ search: 'qwe' })` (or pass any other filter/paging parameter you like).
+1. All current filter values (e.g. for passing to react-query) should be taken from `queryParams` (e.g. `queryParams.search`).
 ```TS
-    import queryString from 'query-string';
+    import { StringParam, useQueryParams } from 'use-query-params';
 
 
-    const location = useLocation();
-    const history = useHistory();
-    type FilterProps = {
-      isOnlyActive: boolean;
-      isOnlyDeleted: boolean;
-      subtenants: number[];
-      searchString: string;
-    } & Pagination &
-      Sorting;
-    const parsedQueryString: FilterProps = useMemo(() => {
-      const parsedString = queryString.parse(location.search, {
-        parseBooleans: true,
-        parseNumbers: true,
-        arrayFormat: 'bracket',
-      });
-      const result: Required<FilterProps> = {
-        perPage: parseIntOrDefault(parsedString.perPage as any, defaultPerPage),
-        page: parseIntOrDefault(parsedString.page as any, 0),
-        field: (parsedString.field as string) ?? undefined,
-        direction: (parsedString.direction as SortDirection) ?? undefined,
-        isOnlyActive: !(parsedString.isOnlyActive === false),
-        isOnlyDeleted: parsedString.isOnlyDeleted === true,
-        subtenants: subtenantsFilter,
-        searchString: (parsedString.searchString as string) ?? '',
-        //from: parseISO(result.from),
-      };
+    const [queryParams, setQueryParams] = useQueryParams({
+      search: StringParam,
+      ...pagingSortingQueryParams(2),
+    });
+    const productsQuery = QueryFactory.ProductQuery.useSearchQuery({
+      search: queryParams.search,
+      ...pagingSortingToBackendRequest(queryParams),
+    });
 
-      return result;
-    }, [location.search]);
-
-    const updateSearch = useCallback((data: Partial<FilterProps>) => {
-      const oldQueryString = queryString.parse(
-        history.location.search.substr(1),
-        {
-          parseBooleans: true,
-          parseNumbers: true,
-          arrayFormat: 'bracket',
-        },
-      ) as any;
-
-      const search = queryString.stringify(
-        {
-          ...oldQueryString, 
-          ...data,
-          // from: result.from && formatISO(result.from, { representation: 'date' }),
-          // to: result.to && formatISO(result.to, { representation: 'date' }),
-        },
-        {
-          arrayFormat: 'bracket',
-        },
-      );
-      history.replace({ search: search });
-    }, []);
 ```
