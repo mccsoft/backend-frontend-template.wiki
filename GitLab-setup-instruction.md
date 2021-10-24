@@ -5,6 +5,7 @@
 
 1. Create a personal access token with read/write access to container registry
 https://gitlab.com/-/profile/personal_access_tokens
-![image.png](/.attachments/image-53a3b5eb-9331-4403-a7d9-81d5a3a672f0.png)
+
+![](https://github.com/mcctomsk/backend-frontend-template/raw/master/.wiki/gitlab-access-token.png)
 1. Add secret variable `DOCKER_TOKEN` to a pipeline containing created token
 1. Adjust `DOCKER_REGISTRY` and `DOCKER_USER` variables in pipeline.
