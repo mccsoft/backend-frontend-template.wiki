@@ -9,6 +9,16 @@
 This aligns with recommendations https://github.com/npgsql/npgsql/issues/2209#issuecomment-434823765
 >Working with timezone-aware databases is a headache. Whenever possible, we recommend that users go ~~turtles~~ UTC all the way down. That is, only convert from/to local time when displaying to a human user.
 
+# Starting from .NET 6
+
+In .NET 6 everything is simple. Use `DateOnly` if you want to store only the dates (independent of the TimeZone). Use `DateTime` if you want to store Date with Time. It will be always in UTC on backend.
+
+Everything below doesn't matter :)
+
+
+# Handling DateTimeOffset
+We do NOT use DateTimeOffset at all. ONLY use `DateTime` or `DateOnly`.
+
 # Handling DateTime (with time)
 
 - Client need to send the datetime using local timezone, i.e. `2021-01-23T17:30:00+07:00` should be sent over http.
@@ -31,6 +41,3 @@ If certain property contains only Date (without time), e.g. `BirthDate`, the fol
 - That way all date controls will show correct date (no matter what timezone the client has).
 - Client need to send the date using local timezone (the same way as with _dates with time_), i.e. `2021-01-23T00:00:00+07:00` should be sent over http.
 
-
-# Handling DateTimeOffset
-We do NOT use DateTimeOffset at all.
